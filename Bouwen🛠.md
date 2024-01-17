@@ -168,3 +168,18 @@ Voordat ik een store gebruikte is dit hoe ik de probeerde om de actieve tag op t
 
 	 }
 ```
+
+Op een gegeven moment had ik alltags direct in selectedtag staan en de andere tags probeerde ik in het globale variabele currenttags te zetten. Maar toen realiseerde ik me dat het een beetje omslagtig was en ik dan misschien beter de tags direct in selectedtag zou kunnen stoppen.
+
+```js
+	
+	 $: currentTag = selectedTag;
+
+	 <button
+				class:selected-tag={currentTag === tag.title}
+				style="border: 2px solid {tag.color};"
+				on:click={() => handleTagClick(tag.title)}
+			>
+				{tag.title}
+			</button>
+```
