@@ -118,3 +118,41 @@ Dit is het deel van de filter wat ik heb besloten om te bouwen zodat het ook tag
 	  </ul>
 
 ```
+De filter werkte niet omdat ik zelf een variabel met filteredworkforms had aangemaakt, maar dan voegt het niet toe aan de globale variabele waar workform in zit
+
+```js
+	$: filteredWorkforms =
+		data.workform &&
+		data.workform.filter((workform) => {
+			return (
+				selectedTag === workform.tag?.title ||
+				(workform.tag && workform.tag.some((tag) => tag.title === selectedTag))
+			);
+		});
+```
+Daarom heb ik filteredWorkforms naar filteredwerkvormen veranderd zodat het toe zou voegen aan de bestaande werkvorm functie
+
+```js
+	$: filteredWerkvormen =
+		data.workform &&
+		data.workform.filter((workform) => {
+			return (
+				selectedTag === workform.tag?.title ||
+				(workform.tag && workform.tag.some((tag) => tag.title === selectedTag))
+			);
+		});
+```
+functie om de actieve tag te laten zien, standaard staat de button alltags aan zodat alle tags te zien zijn.
+```js
+
+	let activeTag = 'allTags'
+
+```
+dit is een functie die defineerd dat de active tag in de html wordt verteld dat de active tag de opgehaalde tag is. Dit is wat ik eerst had geprobeerd voordat ik de tags meestuurde en in page.svelte verder defineer.
+
+```js
+	function currentTag(tag) {
+	      activeTag = tag;
+	  }
+```
+uiteindelijk raakte ik een beetje in de war omdat ik op dit punt selectedtag currenttag en activetag had die allemaal net iets anders deden maar eigenlijk bijna dezelfde functie
