@@ -156,3 +156,15 @@ dit is een functie die defineerd dat de active tag in de html wordt verteld dat 
 	  }
 ```
 uiteindelijk raakte ik een beetje in de war omdat ik op dit punt selectedtag currenttag en activetag had die allemaal net iets anders deden maar eigenlijk bijna dezelfde functie
+
+Voordat ik een store gebruikte is dit hoe ik de probeerde om de actieve tag op te slaan in selected tag
+
+
+```js
+
+	 function currentTag(tag) {
+	 
+	   $selectedTag.set(tag);
+
+	 }
+```
