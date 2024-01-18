@@ -189,3 +189,28 @@ Op een gegeven moment had ik alltags direct in selectedtag staan en de andere ta
 		 workform is undefined wanneer het individueel wordt meegegeven
 		 als ik er een loop van maak dan is workform defined maar wordt workform niet gezien als array 
 		 en dus kan de filter functie niet worden toegepast
+
+Vervolgens heb ik een tagStore.js aangemaakt waar ik de tags naartoe stuur. Binnen de store haal ik writable (de store functie) op uit Svelte. 
+
+```js
+// tagstore.js
+import { writable } from 'svelte/store';
+
+// default tag
+const initialTag = 'allTags';
+
+// default tag opgeslagen in selectedtag
+export const selectedTag = writable(initialTag);
+
+// functie om de tag aan te passen
+export const setTag = (tag) => {
+	selectedTag.set(tag);
+};
+
+// check of het werkt.
+selectedTag.subscribe((value) => {
+	console.log('Selected Tag:', value);
+});
+
+```
+De store is een plek waar ik mijn reactive state kan opslaan. Een soort doos voor mijn rubikscube. Het systeem ddetecteert autpmatisch een verandering van de variabele.
