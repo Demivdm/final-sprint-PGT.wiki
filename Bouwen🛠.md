@@ -214,3 +214,42 @@ selectedTag.subscribe((value) => {
 
 ```
 De store is een plek waar ik mijn reactive state kan opslaan. Een soort doos voor mijn rubikscube. Het systeem ddetecteert autpmatisch een verandering van de variabele.
+
+## Waar het de mist in is gegaan
+
+De onderstaande code was mijn laatste poging voor ik hulp aan mijn teamgenoten heb gevraagd. Ik had het idee dat ik erg dichtbij was maar ik wist niet goed wat ik verkeerd deed of waarom het niet werkte. Daarom schrijf ik hier een samenvatting over wat er mis is gegaan zodat ik er de volgende keer van kan leren.
+
+Hier probeer ik a.d.v een reactive state alle werkvormen en alle gefilterde werkvormen op te slaan. in allTags zitten alle tags. allTags is wat de gebruiker ziet wanneer ze op de pagina komen. Met some() wordt er gekeken of een van de elementen uit de array overeenkomt met de gegeven conditie.
+
+```js
+// hier maak ik een globaal variabel aan, waarin ik workform filter
+	// er wordt gecheckt of workform bestaat
+	// $: filteredWerkvormen =
+	// 	data.workform &&
+	// 	data.workform.filter((workform) => {
+	// 		return (
+	// 			allTags === data.tag || // alle tags als default
+	// 			(workform.tag && workform.tag.some((tag) => tag.title === allTags))
+	// 		);
+	// 	});
+```
+Dit is de werkende versie. 
+
+Eerst wordt $selectedTag uit de store opgehaald. In selectedTag zitten alle tags. Vervolgens is er een lege array aangemaakt die filteredWorkforms heet waar de werkvormen in kunnen worden opgeslagen. In mijn versie ontbrak de lege reactive array. Alle tags haalde ik wel al op en bracht ik ook op de juiste manier naar page.svelte
+Daarin is er een lege reactive state?
+
+```js
+$: filteredWorkforms = []
+	// console.log("Reactive store:", selectedTagValue);
+
+	$: {
+		// Check if selectedTag equals allTags or if it is a specific tag
+		if ($selectedTag === "allTags") {
+			filteredWorkforms = data.workform;
+		} else {
+			// Get all workforms where tag id is equal to selectedTag
+			filteredWorkforms = data.workform.filter(workform => workform.tags.some(tag => tag.tag_id.id === $selectedTag));
+			// console.log("Filtered workforms:", filteredWorkforms);
+		}
+	}
+```
