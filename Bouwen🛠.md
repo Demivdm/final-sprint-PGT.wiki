@@ -1,4 +1,8 @@
-Dit is het deel van de filter wat ik heb besloten om te bouwen zodat het ook tags op de homepage kan filteren, en niet alleen binnen het eigen component.
+# Bouwen
+
+## Oude versie van vorige sprint
+
+Dit is het deel van de filter wat ik heb besloten om te bouwen zodat het ook tags op de homepage kan filteren, en niet alleen binnen het eigen component. Ik heb hier gewerkt met checkboxes omdat ik dacht dat het makkelijker zou zijn bij het maken van de functionaliteit van de filter. Echter, liep ik tegen een aantal dingen aan. Checkboxes zijn qua styling en posititie moeilijk te manipuleren. Daarbij kan het voor de gebruiker met een muis erg lastig zijn om precies de checkbox aan te vinken. Vooral omdat je op de tekst zelf niet kon klikken om de tag te selecteren. Daarom heb ik besloten de filter te herbouwen aangezien er in de laatste versie de filter niet (goed) werkte en niet heel toegankelijk was.
 
 ```js
 //   headfiltertags zijn alleen de tags die het id uit de array bevatten
@@ -118,7 +122,9 @@ Dit is het deel van de filter wat ik heb besloten om te bouwen zodat het ook tag
 	  </ul>
 
 ```
-De filter werkte niet omdat ik zelf een variabel met filteredworkforms had aangemaakt, maar dan voegt het niet toe aan de globale variabele waar workform in zit
+
+## Poging tot verbeterde filter
+Deze keer had ik besloten om te werken met reactive states zodat de filter wel over componenten heen zou kunnen filteren. De filter werkte niet omdat ik zelf een variabel met filteredworkforms had aangemaakt, maar dan voegt het niet toe aan de globale variabele waar workform in zit
 
 ```js
 	$: filteredWorkforms =
