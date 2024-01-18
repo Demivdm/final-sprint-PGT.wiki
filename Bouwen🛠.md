@@ -233,6 +233,23 @@ Hier probeer ik a.d.v een reactive state alle werkvormen en alle gefilterde werk
 	// 		);
 	// 	});
 ```
+Binnen de page.svelte probeerde ik de value van de tag aan te passen zodat deze zou updaten wanneer er een nieuwe tag aan werd geklikt. Dit bleek later niet nodig want het kon op een makkelijkere manier. Wat ik hier beter had kunnen doen was de setTags die ik al gemaakt had uit de store kunnen halen. Op dit punt ging ik ook teveel dingen door elkaar heen proberen waardoor ik het overzicht begon kwijt te raken.
+```js
+
+	 selectedTag.set((value) => {
+		selectedTagValue = value;
+	});
+```
+Dit is hoe ik de werkvormen ophaalde en ze probeerde te filteren. Waneer de workform tags een tag.title bevatte dan werd werkvormCard getoond. Ik ben er nog niet helemaal achter waarom dit niet werkte.
+```js
+ {#each filteredWorkforms as workform}
+			<p>WerkvormCard</p>
+			{#if workform.tag && workform.tag.some((tag) => selectedTag.includes(tag.title))}
+				<WerkvormCard {workform} {data} />
+			{/if}
+		{/each} 
+
+```
 Dit is de werkende versie. 
 
 Eerst wordt $selectedTag uit de store opgehaald. In selectedTag zitten alle tags. Vervolgens is er een lege array aangemaakt die filteredWorkforms heet waar de werkvormen in kunnen worden opgeslagen. In mijn versie ontbrak de lege reactive array. Alle tags haalde ik wel al op en bracht ik ook op de juiste manier naar page.svelte
@@ -253,3 +270,14 @@ $: filteredWorkforms = []
 		}
 	}
 ```
+Wanneer er meer dan 1 tag in de array zit dan worden de tags getoond. En anders krijgt de gebruiker de test "Geen werkvormen gevonden" te zien. 
+```
+{#if filteredWorkforms.length > 0}
+			{#each filteredWorkforms as workform}
+				<WerkvormCard {workform} {data} />
+			{/each}
+		{:else}
+			<p>Geen werkvormen gevonden</p>
+		{/if}
+```
+
