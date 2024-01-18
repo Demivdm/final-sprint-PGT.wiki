@@ -155,7 +155,7 @@ dit is een functie die defineerd dat de active tag in de html wordt verteld dat 
 	      activeTag = tag;
 	  }
 ```
-uiteindelijk raakte ik een beetje in de war omdat ik op dit punt selectedtag currenttag en activetag had die allemaal net iets anders deden maar eigenlijk bijna dezelfde functie
+uiteindelijk raakte ik een beetje in de war omdat ik op dit punt selectedtag currenttag en activetag had die allemaal net iets anders deden maar eigenlijk bijna dezelfde functie.
 
 Voordat ik een store gebruikte is dit hoe ik de probeerde om de actieve tag op te slaan in selected tag
 
@@ -183,14 +183,24 @@ Op een gegeven moment had ik alltags direct in selectedtag staan en de andere ta
 				{tag.title}
 			</button>
 ```
-** andere bevindingen **
- omdat ik werkvorm binnen het component aanspreek moet het ook meegestuurd worden met het filtercomponent 
-	
-		 workform is undefined wanneer het individueel wordt meegegeven
-		 als ik er een loop van maak dan is workform defined maar wordt workform niet gezien als array 
-		 en dus kan de filter functie niet worden toegepast
 
-Vervolgens heb ik een tagStore.js aangemaakt waar ik de tags naartoe stuur. Binnen de store haal ik writable (de store functie) op uit Svelte. 
+
+> **Andere dingen waar ik tegenaan liep**
+
+> Omdat ik werkvorm binnen het component aanspreek moet het ook meegestuurd worden met het filtercomponent.workform is undefined wanneer het individueel wordt meegegeven. Als ik er een loop van maak dan is workform defined maar wordt workform niet gezien als array en dus kan de filter functie niet worden toegepast.
+
+Vervolgens heb ik een tagStore.js aangemaakt waar ik de tags naartoe stuur. Uiteindelijk kwam ik erachter dat ik selectedTag ook nog in de writable functie moest zetten en dat het geen zin heeft om het direct te gebruiken. Zoals ik hieronder deed.
+
+```js
+export const selectedTag = 'allTags';
+
+// functie om de tag aan te passen
+export const setTag = (tag) => {
+	selectedTag.set(tag);
+};
+```
+
+Hier heb ik binnen de store een variabele aangemaakt waar alle tags in zitten. Vervolgens heb selectedTag bij allTags gestopt zodat deze meekonden naar de page.svelte. Vervolgens heb ik een functie gemaakt waarbij de geselecteerde tags in een set worden gezet. set() is een functie om de status te updaten.
 
 ```js
 // tagstore.js
@@ -213,13 +223,13 @@ selectedTag.subscribe((value) => {
 });
 
 ```
-De store is een plek waar ik mijn reactive state kan opslaan. Een soort doos voor mijn rubikscube. Het systeem ddetecteert autpmatisch een verandering van de variabele.
+De store is een plek waar ik mijn reactive state kan opslaan. Een soort doos voor een rubikscube. Het systeem detecteert autpmatisch een verandering van de variabele.
 
 ## Waar het de mist in is gegaan
 
 De onderstaande code was mijn laatste poging voor ik hulp aan mijn teamgenoten heb gevraagd. Ik had het idee dat ik erg dichtbij was maar ik wist niet goed wat ik verkeerd deed of waarom het niet werkte. Daarom schrijf ik hier een samenvatting over wat er mis is gegaan zodat ik er de volgende keer van kan leren.
 
-Hier probeer ik a.d.v een reactive state alle werkvormen en alle gefilterde werkvormen op te slaan. in allTags zitten alle tags. allTags is wat de gebruiker ziet wanneer ze op de pagina komen. Met some() wordt er gekeken of een van de elementen uit de array overeenkomt met de gegeven conditie.
+Hier probeer ik a.d.v een reactive state alle werkvormen en alle gefilterde werkvormen op te slaan. in allTags zitten alle tags. allTags is wat de gebruiker ziet wanneer ze op de pagina komen. Met some() wordt er gekeken of een van de elementen uit de array overeenkomt met de gegeven conditie. Wat er hier ook niet helemaal goed ging is dat ik op de title probeerde te filteren. In de werkende versie wordt er gebruik gemaakt van de tag.id.
 
 ```js
 // hier maak ik een globaal variabel aan, waarin ik workform filter
