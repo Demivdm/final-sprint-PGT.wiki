@@ -2,6 +2,8 @@
 
 ## Oude versie van vorige sprint
 
+![image](https://github.com/Demivdm/final-sprint-PGT/assets/112861166/80cb21aa-1b89-4fb5-a462-31bd21c861fd)
+
 Dit is het deel van de filter wat ik heb besloten om te bouwen zodat het ook tags op de homepage kan filteren, en niet alleen binnen het eigen component. Ik heb hier gewerkt met checkboxes omdat ik dacht dat het makkelijker zou zijn bij het maken van de functionaliteit van de filter. Echter, liep ik tegen een aantal dingen aan. Checkboxes zijn qua styling en posititie moeilijk te manipuleren. Daarbij kan het voor de gebruiker met een muis erg lastig zijn om precies de checkbox aan te vinken. Vooral omdat je op de tekst zelf niet kon klikken om de tag te selecteren. Daarom heb ik besloten de filter te herbouwen aangezien er in de laatste versie de filter niet (goed) werkte en niet heel toegankelijk was.
 
 ```js
