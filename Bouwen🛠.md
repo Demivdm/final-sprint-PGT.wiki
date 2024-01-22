@@ -126,6 +126,9 @@ Dit is het deel van de filter wat ik heb besloten om te bouwen zodat het ook tag
 ```
 
 ## Poging tot verbeterde filter
+
+![image](https://github.com/Demivdm/final-sprint-PGT/assets/112861166/2590fa4f-3827-416a-99f8-554df0b36d4c)
+
 Deze keer had ik besloten om te werken met reactive states zodat de filter wel over componenten heen zou kunnen filteren. De filter werkte niet omdat ik zelf een variabel met filteredworkforms had aangemaakt, maar dan voegt het niet toe aan de globale variabele waar workform in zit
 
 ```js
